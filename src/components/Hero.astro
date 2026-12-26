@@ -1,20 +1,50 @@
 ---
+import { t, type TranslationKey } from "../i18n/translations";
+
+const stats: { value: number; suffix: string; key: TranslationKey }[] = [
+  { value: 10, suffix: "+", key: "stats.years" },
+  { value: 1000, suffix: "+", key: "stats.tests" },
+  { value: 100, suffix: "%", key: "stats.coverage" },
+  { value: 80, suffix: "", key: "stats.courses" },
+];
 ---
 
 <section class="hero">
-  <div class="hero-content">
-    <p class="hero-greeting" data-i18n="hero.greeting">Hello, I'm</p>
-    <h1 class="hero-name">Edgar Moises Valdez Faria</h1>
-    <h2 class="hero-title" data-i18n="hero.title">Full-Stack Developer</h2>
-    <p class="hero-description" data-i18n="hero.description">
-      Passionate software developer with 10+ years of experience building web,
-      mobile, and cloud applications. Focused on delivering clean, scalable
-      solutions.
-    </p>
-    <div class="hero-links">
-      <a href="mailto:contact@valdezdev.work" class="btn btn-primary" data-i18n="hero.contact">Get in Touch</a>
-      <a href="https://www.linkedin.com/in/edgarmoises" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a>
-      <a href="https://www.github.com/edgarvaldez99" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub</a>
+  <div class="hero-grid">
+    <div class="hero-content">
+      <p class="hero-location"><span class="pulse-dot"></span><span data-i18n="hero.location">{t("hero.location")}</span></p>
+      <h1 class="hero-name">Edgar <span class="hero-surname">Valdez</span></h1>
+      <p class="hero-title" data-i18n="hero.title">{t("hero.title")}</p>
+      <p class="hero-subtitle" data-i18n="hero.subtitle">{t("hero.subtitle")}</p>
+      <p class="hero-description" data-i18n="hero.description">{t("hero.description")}</p>
+      <div class="hero-links">
+        <a href="#projects" class="btn btn-primary" data-i18n="hero.projects">{t("hero.projects")}</a>
+        <a href="#contact" class="btn btn-outline" data-i18n="hero.contact">{t("hero.contact")}</a>
+        <a href="https://www.linkedin.com/in/edgarmoises" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn</a>
+        <a href="https://github.com/edgarvaldez99" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub</a>
+      </div>
     </div>
+
+    <figure class="scanner">
+      <div class="scanner-frame">
+        <canvas id="face-mesh" aria-hidden="true"></canvas>
+        <span class="scanner-tag tag-top"><span class="pulse-dot"></span><span data-i18n="hero.scan">{t("hero.scan")}</span></span>
+        <span class="scanner-tag tag-bottom">✓ <span data-i18n="hero.match">{t("hero.match")}</span></span>
+      </div>
+      <figcaption data-i18n="hero.note">{t("hero.note")}</figcaption>
+    </figure>
   </div>
+
+  <ul class="stats">
+    {stats.map((stat) => (
+      <li>
+        <strong><span data-count={stat.value}>{stat.value}</span>{stat.suffix}</strong>
+        <span data-i18n={stat.key}>{t(stat.key)}</span>
+      </li>
+    ))}
+  </ul>
 </section>
+
+<script>
+  import "../scripts/face-mesh";
+</script>

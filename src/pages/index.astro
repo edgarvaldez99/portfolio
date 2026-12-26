@@ -3,21 +3,25 @@ import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
 import About from "../components/About.astro";
+import Projects from "../components/Projects.astro";
+import Journey from "../components/Journey.astro";
 import Skills from "../components/Skills.astro";
-import Experience from "../components/Experience.astro";
 import Education from "../components/Education.astro";
+import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
 import { translations } from "../i18n/translations";
 ---
 
-<Layout title="Edgar Valdez — Full-Stack Developer">
+<Layout title="Edgar Valdez — Senior Full-Stack Developer">
   <Header />
   <main>
     <Hero />
     <About />
+    <Journey />
+    <Projects />
     <Skills />
-    <Experience />
     <Education />
+    <Contact />
   </main>
   <Footer />
 </Layout>
@@ -27,4 +31,8 @@ import { translations } from "../i18n/translations";
   if (window.__applyLang && window.__currentLang) {
     window.__applyLang(window.__currentLang);
   }
+</script>
+
+<script>
+  import "../scripts/effects";
 </script>

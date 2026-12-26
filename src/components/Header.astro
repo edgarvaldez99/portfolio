@@ -1,25 +1,33 @@
 ---
 import ThemeToggle from "./ThemeToggle.astro";
 import LanguageToggle from "./LanguageToggle.astro";
+import { t, type TranslationKey } from "../i18n/translations";
+
+const links: { href: string; key: TranslationKey }[] = [
+  { href: "/#about", key: "nav.about" },
+  { href: "/#story", key: "nav.story" },
+  { href: "/#projects", key: "nav.projects" },
+  { href: "/#skills", key: "nav.skills" },
+  { href: "/#education", key: "nav.education" },
+  { href: "/#contact", key: "nav.contact" },
+];
 ---
 
 <header class="header">
+  <div class="header-progress" aria-hidden="true"></div>
   <div class="header-inner">
-    <a href="/" class="header-logo">EV</a>
-
-    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">&#9776;</button>
+    <a href="/" class="header-logo" aria-label="Edgar Valdez">EV<span>_</span></a>
 
     <nav class="header-nav" id="header-nav">
-      <a href="#about" data-i18n="nav.about">About</a>
-      <a href="#skills" data-i18n="nav.skills">Skills</a>
-      <a href="#experience" data-i18n="nav.experience">Experience</a>
-      <a href="#education" data-i18n="nav.education">Education</a>
-      <a href="#contact" data-i18n="nav.contact">Contact</a>
+      {links.map((link) => (
+        <a href={link.href} data-i18n={link.key}>{t(link.key)}</a>
+      ))}
     </nav>
 
     <div class="header-controls">
       <ThemeToggle />
       <LanguageToggle />
+      <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="header-nav">&#9776;</button>
     </div>
   </div>
 </header>
@@ -29,14 +37,18 @@ import LanguageToggle from "./LanguageToggle.astro";
     var toggle = document.getElementById("menu-toggle");
     var nav = document.getElementById("header-nav");
 
+    function setOpen(open) {
+      nav.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+    }
+
     toggle.addEventListener("click", function () {
-      nav.classList.toggle("open");
+      setOpen(!nav.classList.contains("open"));
     });
 
-    // Close menu when clicking a link
     nav.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function () {
-        nav.classList.remove("open");
+        setOpen(false);
       });
     });
   })();

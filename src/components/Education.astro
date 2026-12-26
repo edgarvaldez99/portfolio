@@ -1,13 +1,39 @@
 ---
+import { t } from "../i18n/translations";
+
+const courses = [
+  "Java EE", "Django Intermedio", "Backend con NestJS", "Next.js", "Angular 8 Profesional",
+  "Rendimiento en Angular", "React JS", "Clean Code con JavaScript", "Docker", "DevOps",
+  "Git y GitHub", "Introducción a Ciberseguridad", "Ruby on Rails",
+];
 ---
 
 <section id="education" class="section">
   <div class="container">
-    <h2 class="section-heading" data-i18n="education.heading">Education</h2>
-    <div class="education-card">
-      <div class="education-degree" data-i18n="education.degree">B.Sc. in Computer Science</div>
-      <div class="education-school" data-i18n="education.school">Universidad Nacional de Asunción (UNA)</div>
-      <div class="education-year" data-i18n="education.year">2017</div>
+    <p class="kicker reveal" data-i18n="education.kicker">{t("education.kicker")}</p>
+    <h2 class="section-heading reveal" data-i18n="education.heading">{t("education.heading")}</h2>
+
+    <div class="education-grid">
+      <article class="card reveal">
+        <span class="timeline-period">2025</span>
+        <h3 data-i18n="education.data">{t("education.data")}</h3>
+        <p data-i18n="education.cit">{t("education.cit")}</p>
+      </article>
+      <article class="card reveal">
+        <span class="timeline-period">2018</span>
+        <h3 data-i18n="education.stats">{t("education.stats")}</h3>
+        <p data-i18n="education.facen">{t("education.facen")}</p>
+      </article>
+      <article class="card platzi reveal">
+        <h3 data-i18n="education.platzi">{t("education.platzi")}</h3>
+        <p data-i18n="education.path1">{t("education.path1")}</p>
+        <p data-i18n="education.path2">{t("education.path2")}</p>
+        <ul class="tags">
+          {courses.map((course) => <li>{course}</li>)}
+        </ul>
+        <a href="https://platzi.com/p/edgarmoises/" target="_blank" rel="noopener noreferrer"><span data-i18n="education.profile">{t("education.profile")}</span> ↗</a>
+      </article>
     </div>
+    <p class="languages reveal" data-i18n="education.languages">{t("education.languages")}</p>
   </div>
 </section>

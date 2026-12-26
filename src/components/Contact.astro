@@ -1,0 +1,19 @@
+---
+import { t } from "../i18n/translations";
+---
+
+<section id="contact" class="section contact">
+  <div class="container reveal">
+    <h2 data-i18n="contact.heading">{t("contact.heading")}</h2>
+    <p data-i18n="contact.text">{t("contact.text")}</p>
+    <a class="contact-email" href="mailto:contact@valdezdev.work">contact@valdezdev.work</a>
+    <div class="hero-links">
+      <button type="button" class="btn btn-primary" id="copy-email" data-email="contact@valdezdev.work" aria-live="polite">
+        <span class="copy-label" data-i18n="contact.copy">{t("contact.copy")}</span>
+        <span class="copied-label" data-i18n="contact.copied">{t("contact.copied")}</span>
+      </button>
+      <a href="https://www.linkedin.com/in/edgarmoises" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a>
+      <a href="https://github.com/edgarvaldez99" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub</a>
+    </div>
+  </div>
+</section>

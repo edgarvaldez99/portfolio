@@ -1,55 +1,35 @@
 ---
-const categories = [
-  {
-    key: "skills.frontend",
-    label: "Frontend",
-    tags: ["React", "Next.js", "Angular", "Vue.js", "Astro", "TypeScript", "JavaScript", "HTML", "CSS"],
-  },
-  {
-    key: "skills.backend",
-    label: "Backend",
-    tags: ["Node.js", "NestJS", "Python", "FastAPI", "PHP", "Laravel", "Java", "Spring Boot", "C#", ".NET"],
-  },
-  {
-    key: "skills.mobile",
-    label: "Mobile",
-    tags: ["React Native", "Flutter", "Dart", "Expo"],
-  },
-  {
-    key: "skills.devops",
-    label: "DevOps",
-    tags: ["Docker", "GitHub Actions", "CI/CD", "Nginx", "Linux", "Terraform"],
-  },
-  {
-    key: "skills.databases",
-    label: "Databases",
-    tags: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "DynamoDB", "Firebase"],
-  },
-  {
-    key: "skills.cloud",
-    label: "Cloud & Services",
-    tags: ["AWS", "Cloudflare", "Vercel", "DigitalOcean", "REST APIs", "GraphQL"],
-  },
-  {
-    key: "skills.ai",
-    label: "AI & Tools",
-    tags: ["Claude AI", "OpenAI API", "LangChain", "Git", "Jira", "Figma"],
-  },
+import { t, type TranslationKey } from "../i18n/translations";
+
+const categories: { key: TranslationKey; tags: string[] }[] = [
+  { key: "skills.backend", tags: ["Java", "Spring Boot", "Jakarta EE", "Python", "FastAPI", "Django", "Flask", "Ruby on Rails", "PHP", "Laravel", "Node.js", "GraphQL"] },
+  { key: "skills.frontend", tags: ["TypeScript", "Angular", "React", "Next.js", "Vue", "Tailwind", "SCSS"] },
+  { key: "skills.ai", tags: ["ONNX Runtime", "OpenCV", "Liveness (PAD)", "n8n", "Gemini", "Llama", "Text-to-SQL", "RAG"] },
+  { key: "skills.mobile", tags: ["Android (Kotlin / Java)", "React Native", "Flutter"] },
+  { key: "skills.data", tags: ["PostgreSQL", "Oracle", "Redis", "SQL Server", "MongoDB", "ChromaDB"] },
+  { key: "skills.cloud", tags: ["Google Cloud", "AWS", "Docker", "Jenkins", "GitLab CI", "SonarQube", "Keycloak", "Cloudflare"] },
 ];
+
+const marquee = ["Java", "Python", "TypeScript", "Angular", "React", "FastAPI", "Spring Boot", "Django", "PostgreSQL", "Docker", "n8n", "Kotlin"];
 ---
 
 <section id="skills" class="section">
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {[...marquee, ...marquee].map((item) => <span>{item}</span>)}
+    </div>
+  </div>
+
   <div class="container">
-    <h2 class="section-heading" data-i18n="skills.heading">Skills</h2>
+    <p class="kicker reveal" data-i18n="skills.kicker">{t("skills.kicker")}</p>
+    <h2 class="section-heading reveal" data-i18n="skills.heading">{t("skills.heading")}</h2>
     <div class="skills-grid">
       {categories.map((cat) => (
-        <div class="skill-category">
-          <h3 data-i18n={cat.key}>{cat.label}</h3>
-          <div class="skill-tags">
-            {cat.tags.map((tag) => (
-              <span class="skill-tag">{tag}</span>
-            ))}
-          </div>
+        <div class="card skill-category reveal">
+          <h3 data-i18n={cat.key}>{t(cat.key)}</h3>
+          <ul class="tags">
+            {cat.tags.map((tag) => <li>{tag}</li>)}
+          </ul>
         </div>
       ))}
     </div>

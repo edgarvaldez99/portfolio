@@ -1,0 +1,95 @@
+---
+import { t, type TranslationKey } from "../i18n/translations";
+
+type Kind = "study" | "work" | "next";
+
+interface Chapter {
+  id: string;
+  year: string;
+  kind: Kind;
+  short: string;
+  shortKey?: TranslationKey;
+}
+
+const chapters: Chapter[] = [
+  { id: "school", year: "2007", kind: "study", short: "High school", shortKey: "story.short.school" },
+  { id: "entry", year: "2010", kind: "study", short: "Admission", shortKey: "story.short.entry" },
+  { id: "degree", year: "2011", kind: "study", short: "FP-UNA" },
+  { id: "cast", year: "2014", kind: "work", short: "CAST" },
+  { id: "cds", year: "2017", kind: "work", short: "CDS" },
+  { id: "hitmusic", year: "2025", kind: "work", short: "HitMusic21" },
+  { id: "today", year: "2026", kind: "work", short: "CDS + ANEAES" },
+];
+
+const highlights: { title: TranslationKey; text: TranslationKey; featured?: boolean }[] = [
+  { title: "experience.cds.bio.title", text: "experience.cds.bio", featured: true },
+  { title: "experience.cds.digital.title", text: "experience.cds.digital" },
+  { title: "experience.cds.public.title", text: "experience.cds.public" },
+  { title: "experience.cds.finance.title", text: "experience.cds.finance" },
+  { title: "experience.cds.civic.title", text: "experience.cds.civic" },
+  { title: "experience.cds.mobile.title", text: "experience.cds.mobile" },
+];
+
+const key = (id: string, part: string) => `story.${id}.${part}` as TranslationKey;
+---
+
+<section id="story" class="section">
+  <div class="container">
+    <p class="kicker reveal" data-i18n="story.kicker">{t("story.kicker")}</p>
+    <h2 class="section-heading reveal" data-i18n="story.heading">{t("story.heading")}</h2>
+
+    <nav class="roadmap reveal">
+      {chapters.map((chapter) => (
+        <a href={`#story-${chapter.id}`} class={`kind-${chapter.kind}`}>
+          <strong>{chapter.year}</strong>
+          <span data-i18n={chapter.shortKey}>{chapter.short}</span>
+        </a>
+      ))}
+    </nav>
+
+    <ol class="timeline">
+      {chapters.map((chapter) => (
+        <li id={`story-${chapter.id}`} class={`timeline-item reveal kind-${chapter.kind}`}>
+          <p class="timeline-meta">
+            <span class="timeline-kind" data-i18n={`story.${chapter.kind}`}>{t(`story.${chapter.kind}` as TranslationKey)}</span>
+            <span class="timeline-period" data-i18n={key(chapter.id, "period")}>{t(key(chapter.id, "period"))}</span>
+          </p>
+          <h3 data-i18n={key(chapter.id, "title")}>{t(key(chapter.id, "title"))}</h3>
+          <p class="timeline-company" data-i18n={key(chapter.id, "place")}>{t(key(chapter.id, "place"))}</p>
+          <p class="timeline-desc" data-i18n={key(chapter.id, "text")}>{t(key(chapter.id, "text"))}</p>
+
+          {chapter.id === "cast" && (
+            <a class="timeline-link" href="https://www.mzate.com/" target="_blank" rel="noopener noreferrer">Movilizate ↗</a>
+          )}
+
+          {chapter.id === "cds" && (
+            <details class="more">
+              <summary data-i18n="story.cds.highlights">{t("story.cds.highlights")}</summary>
+              <div class="highlights">
+                {highlights.map((item) => (
+                  <div class:list={["card", "highlight", { featured: item.featured }]}>
+                    <h4 data-i18n={item.title}>{t(item.title)}</h4>
+                    <p data-i18n={item.text}>{t(item.text)}</p>
+                  </div>
+                ))}
+              </div>
+            </details>
+          )}
+
+          {chapter.id === "today" && (
+            <div class="card highlight aneaes">
+              <h4 data-i18n="story.aneaes.title">{t("story.aneaes.title")}</h4>
+              <p data-i18n="story.aneaes.text">{t("story.aneaes.text")}</p>
+            </div>
+          )}
+        </li>
+      ))}
+
+      <li class="timeline-item reveal kind-next">
+        <p class="timeline-meta"><span class="timeline-kind" data-i18n="story.next">{t("story.next")}</span></p>
+        <h3 data-i18n="story.next.title">{t("story.next.title")}</h3>
+        <p class="timeline-desc" data-i18n="story.next.text">{t("story.next.text")}</p>
+      </li>
+    </ol>
+  </div>
+</section>
